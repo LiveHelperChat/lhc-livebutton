@@ -4,6 +4,9 @@ Live Button for Live Helper Chat (https://livehelperchat.com/)
 
 A dynamic extension that generates a customizable live chat button for websites and HTML email signatures. The button automatically checks department online status in real-time, and the email signature image updates dynamically based on operator availability.
 
+<img width="849" height="639" alt="Screenshot 2026-12-23 222511" src="https://github.com/user-attachments/assets/8a5e32d5-4225-49eb-9d22-aa5ef187e4c6" />
+
+
 ## Features
 - Real-time online status checking for departments
 - Dynamic PNG image generation for email signatures (updates when email is opened)
