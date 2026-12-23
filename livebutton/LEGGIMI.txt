@@ -1,0 +1,12 @@
+INSTALLAZIONE
+1. Copia la cartella "livebutton" in lhc_web/extension/
+2. In lhc_web/settings/settings.ini.php aggiungi:  'extensions' => array(0 => 'livebutton'),
+   (se hai già altre estensioni, aggiungila alla lista)
+3. Svuota la cache da Configurazione > "Pulisci cache".
+4. Vai in Configurazione > tab "Button".
+
+Requisiti: PHP con estensione GD e supporto FreeType (per l'immagine email).
+
+PROVA
+- <URL base>/index.php/livebutton/status/0  deve rispondere {"isonline":true|false}
+- <URL base>/index.php/livebutton/image/0   deve mostrare il pulsante PNG
