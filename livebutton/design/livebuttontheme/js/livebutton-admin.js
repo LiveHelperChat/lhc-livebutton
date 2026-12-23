@@ -114,8 +114,8 @@
         '<div class="col-md-3"><label class="form-label">' + t('color') + '</label><select class="form-select" data-k="color"><option value="auto">' + t('followSystem') + '</option><option value="light">' + t('light') + '</option><option value="dark">' + t('dark') + '</option></select></div>' +
         '<div class="col-md-6"><label class="form-label">' + t('onlineText') + '</label><input class="form-control" data-k="online" value="Live chat online" maxlength="30"></div>' +
         '<div class="col-md-6"><label class="form-label">' + t('offlineText') + '</label><input class="form-control" data-k="offline" value="Live chat offline" maxlength="30"></div>' +
-        '</div><h5 class="mt-3">' + t('websiteCode') + '</h5><div data-preview class="mb-2 p-3 border rounded bg-light" style="overflow:auto;min-height:60px;display:flex;align-items:center;justify-content:center;"></div><textarea class="form-control" data-web rows="5" readonly></textarea><div class="mt-2"><button type="button" class="btn btn-secondary btn-sm" data-copy-web>' + t('copyWebsite') + '</button></div>' +
-        '<h5 class="mt-3">' + t('emailSignature') + '</h5><div class="row"><div class="col-md-6"><label class="form-label" for="lb-mail-align">' + t('alignment') + '</label><select class="form-select mb-2" id="lb-mail-align" data-mail-align><option value="left">' + t('left') + '</option><option value="center">' + t('center') + '</option><option value="right">' + t('right') + '</option></select></div><div class="col-md-6"><label class="form-label" for="lb-mail-color">' + t('emailAppearance') + '</label><select class="form-select mb-2" id="lb-mail-color" data-mail-color><option value="auto">' + t('autoDark') + '</option><option value="light">' + t('alwaysLight') + '</option><option value="dark">' + t('alwaysDark') + '</option></select></div></div><div data-mailpreview class="mb-2 p-3 border rounded bg-light" style="overflow:auto;min-height:60px;display:flex;align-items:center;justify-content:center;"></div><textarea class="form-control" data-mail rows="5" readonly></textarea><div class="mt-2"><button type="button" class="btn btn-secondary btn-sm" data-copy-mail>' + t('copyEmail') + '</button></div></div>';
+        '</div><h5 class="mt-3">' + t('websiteCode') + '</h5><div class="row"><div class="col-md-6"><label class="form-label" for="lb-web-align">' + t('alignment') + '</label><select class="form-select mb-2" id="lb-web-align" data-web-align><option value="left">' + t('left') + '</option><option value="center">' + t('center') + '</option><option value="right">' + t('right') + '</option></select></div></div><div data-preview class="mb-2 p-3 border rounded bg-light" style="overflow:auto;min-height:60px"></div><textarea class="form-control" data-web rows="5" readonly></textarea><div class="mt-2"><button type="button" class="btn btn-secondary btn-sm" data-copy-web>' + t('copyWebsite') + '</button></div>' +
+        '<h5 class="mt-3">' + t('emailSignature') + '</h5><div class="row"><div class="col-md-6"><label class="form-label" for="lb-mail-align">' + t('alignment') + '</label><select class="form-select mb-2" id="lb-mail-align" data-mail-align><option value="left">' + t('left') + '</option><option value="center">' + t('center') + '</option><option value="right">' + t('right') + '</option></select></div><div class="col-md-6"><label class="form-label" for="lb-mail-color">' + t('emailAppearance') + '</label><select class="form-select mb-2" id="lb-mail-color" data-mail-color><option value="auto">' + t('autoDark') + '</option><option value="light">' + t('alwaysLight') + '</option><option value="dark">' + t('alwaysDark') + '</option></select></div></div><div data-mailpreview class="mb-2 p-3 border rounded bg-light" style="overflow:auto;min-height:60px"></div><textarea class="form-control" data-mail rows="5" readonly></textarea><div class="mt-2"><button type="button" class="btn btn-secondary btn-sm" data-copy-mail>' + t('copyEmail') + '</button></div></div>';
       
       panes.appendChild(pane);
       
@@ -150,7 +150,9 @@
         var v = {}; fields.forEach(function (f) { v[f.dataset.k] = f.value.trim(); });
         v.base = v.base.replace(/\/index\.php\/?$/i, '').replace(/\/?$/, '/');
         var attr = Object.keys(v).map(function (k) { return ' data-' + k + '="' + v[k].replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;') + '"'; }).join('');
-        var markup = '<div class="lhc-livebutton"' + attr + '></div>';
+        var webAlign = pane.querySelector('[data-web-align]').value;
+        var webStyle = webAlign === 'left' ? '' : ' style="text-align:' + webAlign + '"';
+        var markup = '<div class="lhc-livebutton"' + webStyle + attr + '></div>';
         var scriptUrl = v.base + 'extension/livebutton/design/livebuttontheme/js/livebutton.js';
         pane.querySelector('[data-web]').value = markup + '\n<script src="' + scriptUrl + '" defer><\/script>';
         pane.querySelector('[data-preview]').innerHTML = markup;
@@ -171,9 +173,16 @@
         
         pane.querySelector('[data-mail]').value = mail;
         pane.querySelector('[data-mailpreview]').innerHTML = mail;
+        // Preview only: stop the admin theme from painting a box behind the signature.
+        pane.querySelectorAll('[data-mailpreview] table, [data-mailpreview] tbody, [data-mailpreview] tr, [data-mailpreview] td, [data-mailpreview] a, [data-mailpreview] img').forEach(function (el) {
+          el.style.setProperty('background', 'transparent', 'important');
+          el.style.setProperty('box-shadow', 'none', 'important');
+          el.style.setProperty('color-scheme', 'normal', 'important');
+        });
       }
       
       fields.forEach(function (f) { f.addEventListener('input', update); f.addEventListener('change', update); });
+      pane.querySelector('[data-web-align]').addEventListener('change', update);
       pane.querySelector('[data-mail-align]').addEventListener('change', update);
       pane.querySelector('[data-mail-color]').addEventListener('change', update);
       

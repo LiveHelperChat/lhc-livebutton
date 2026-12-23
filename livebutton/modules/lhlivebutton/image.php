@@ -12,6 +12,8 @@ header('Content-Type: image/png');
 
 // Draw the same compact pill used by the website button at 2x resolution.
 $img = imagecreatetruecolor(480, 120);
+// Blending must be off, otherwise a transparent fill leaves the background black.
+imagealphablending($img, false);
 imagesavealpha($img, true);
 imagefill($img, 0, 0, imagecolorallocatealpha($img, 0, 0, 0, 127));
 
@@ -19,15 +21,21 @@ $dark = isset($_GET['theme']) && $_GET['theme'] === 'dark';
 $border = $isOnline ? imagecolorallocate($img, 35, 131, 66) : imagecolorallocate($img, $dark ? 89 : 184, $dark ? 97 : 189, $dark ? 104 : 194);
 $fill = $dark ? imagecolorallocate($img, 35, 38, 43) : imagecolorallocate($img, 255, 255, 255);
 
-$pill = function ($inset, $color) use ($img) {
-    $diameter = 120 - 2 * $inset;
+// The pill is drawn 4x larger and scaled down to get smooth edges.
+$big = imagecreatetruecolor(1920, 480);
+imagealphablending($big, false);
+imagefill($big, 0, 0, ($fill & 0xFFFFFF) | (127 << 24));
+$pill = function ($inset, $color) use ($big) {
+    $diameter = 4 * (120 - 2 * $inset);
     $radius = (int)($diameter / 2);
-    imagefilledellipse($img, 60, 60, $diameter, $diameter, $color);
-    imagefilledellipse($img, 420, 60, $diameter, $diameter, $color);
-    imagefilledrectangle($img, 60, 60 - $radius, 420, 60 + $radius - 1, $color);
+    imagefilledellipse($big, 240, 240, $diameter, $diameter, $color);
+    imagefilledellipse($big, 1680, 240, $diameter, $diameter, $color);
+    imagefilledrectangle($big, 240, 240 - $radius, 1680, 240 + $radius - 1, $color);
 };
 $pill(0, $border);
 $pill(2, $fill);
+imagecopyresampled($img, $big, 0, 0, 0, 0, 480, 120, 1920, 480);
+imagealphablending($img, true);
 
 // Draw the cyan outlined chat icon on the left.
 $icon = imagecolorallocate($img, 69, 195, 230);
