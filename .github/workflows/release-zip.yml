@@ -4,6 +4,9 @@ on:
   release:
     types: [published]
 
+permissions:
+  contents: write
+
 jobs:
   build-zip:
     runs-on: ubuntu-latest
@@ -13,23 +16,40 @@ jobs:
 
       - name: Crea archivio ZIP dell'estensione
         run: |
-          # Estrae il nome della cartella (es. "livebutton" da "lhc-livebutton")
-          FOLDER_NAME="${GITHUB_REPOSITORY#*/}"
-          FOLDER_NAME="${FOLDER_NAME#lhc-}"
+          # Nome completo del repository (es. "lhc-livebutton")
+          REPO_NAME="${GITHUB_REPOSITORY#*/}"
+          echo "Nome repository: $REPO_NAME"
+          
+          # Nome della cartella interna da comprimere (rimuove "lhc-" se presente)
+          if [[ "$REPO_NAME" == lhc-* ]]; then
+            FOLDER_NAME="${REPO_NAME#lhc-}"
+          else
+            FOLDER_NAME="$REPO_NAME"
+          fi
+          
+          echo "Cartella da comprimere: $FOLDER_NAME"
           
           # Verifica che la cartella esista
           if [ ! -d "$FOLDER_NAME" ]; then
-            echo "Errore: cartella '$FOLDER_NAME' non trovata."
+            echo "❌ Errore: cartella '$FOLDER_NAME' non trovata."
+            echo "Cartelle disponibili:"
+            ls -la
             exit 1
           fi
           
-          # Definisce il nome del file ZIP (es. livebutton-1.0.zip)
-          ZIP_NAME="${FOLDER_NAME}-${{ github.event.release.tag_name }}.zip"
+          # Definisce il nome del file ZIP con il prefisso originale (es. "lhc-livebutton-1.0.0.zip")
+          TAG_NAME="${{ github.event.release.tag_name }}"
+          ZIP_NAME="${REPO_NAME}-${TAG_NAME}.zip"
+          
+          echo "Nome file ZIP: $ZIP_NAME"
           
           # Crea lo zip contenente solo la cartella dell'estensione
           zip -r "$ZIP_NAME" "$FOLDER_NAME"
           
-          # Salva il nome del file come variabile di ambiente per il passo successivo
+          echo "✅ ZIP creato con successo"
+          ls -lh "$ZIP_NAME"
+          
+          # Salva il nome del file come variabile di ambiente
           echo "ZIP_NAME=$ZIP_NAME" >> $GITHUB_ENV
 
       - name: Carica lo ZIP nel rilascio
