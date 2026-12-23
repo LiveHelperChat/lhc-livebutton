@@ -1,5 +1,89 @@
 (function () {
   'use strict';
+  
+  var i18n = {
+    ita: {
+      tabTitle: 'Live button',
+      heading: 'Live button',
+      department: 'Dipartimento',
+      allDepartments: 'Tutti i dipartimenti',
+      chatTheme: 'Tema chat',
+      defaultTheme: 'Predefinito',
+      siteLang: 'Lingua accesso sito',
+      baseUrl: 'URL base LHC',
+      clickAction: 'Azione al click',
+      popup: 'Popup',
+      openLink: 'Apri link',
+      color: 'Colore',
+      followSystem: 'Segui sistema',
+      light: 'Chiaro',
+      dark: 'Scuro',
+      onlineText: 'Testo online',
+      offlineText: 'Testo offline',
+      websiteCode: 'Codice per il sito web',
+      copyWebsite: 'Copia codice website',
+      emailSignature: 'Firma email (HTML)',
+      alignment: 'Allineamento',
+      left: 'Sinistra',
+      center: 'Centro',
+      right: 'Destra',
+      emailAppearance: 'Aspetto pulsante email',
+      autoDark: 'Dark mode automatico',
+      alwaysLight: 'Sempre chiaro',
+      alwaysDark: 'Sempre scuro',
+      copyEmail: 'Copia codice email',
+      copied: 'Copiato'
+    },
+    eng: {
+      tabTitle: 'Live button',
+      heading: 'Live button',
+      department: 'Department',
+      allDepartments: 'All departments',
+      chatTheme: 'Chat theme',
+      defaultTheme: 'Default',
+      siteLang: 'Site access language',
+      baseUrl: 'LHC base URL',
+      clickAction: 'Click action',
+      popup: 'Popup',
+      openLink: 'Open link',
+      color: 'Color',
+      followSystem: 'Follow system',
+      light: 'Light',
+      dark: 'Dark',
+      onlineText: 'Online text',
+      offlineText: 'Offline text',
+      websiteCode: 'Website embed code',
+      copyWebsite: 'Copy website code',
+      emailSignature: 'Email signature (HTML)',
+      alignment: 'Alignment',
+      left: 'Left',
+      center: 'Center',
+      right: 'Right',
+      emailAppearance: 'Email button appearance',
+      autoDark: 'Automatic dark mode',
+      alwaysLight: 'Always light',
+      alwaysDark: 'Always dark',
+      copyEmail: 'Copy email code',
+      copied: 'Copied'
+    }
+  };
+  
+  function getAdminLang() {
+    var html = document.documentElement;
+    if (html && html.lang) {
+      var l = html.lang.substring(0, 3).toLowerCase();
+      if (i18n[l]) return l;
+    }
+    var match = location.pathname.match(/^\/([a-z]{3})\/site_admin/);
+    if (match && i18n[match[1].toLowerCase()]) return match[1].toLowerCase();
+    return 'eng';
+  }
+  
+  function t(key) {
+    var lang = getAdminLang();
+    return (i18n[lang] && i18n[lang][key]) || i18n.eng[key] || key;
+  }
+  
   function start() {
     if (!/\/site_admin\/system\/htmlcodebeta(?:\/|$)/.test(location.pathname)) return;
     if (!document.querySelector('[data-lb-generator]')) {
@@ -15,23 +99,26 @@
       if (!panes) panes = nav.parentElement && nav.parentElement.nextElementSibling;
       if (!panes || !panes.classList.contains('tab-content')) panes = document.querySelector('.tab-content');
       if (!panes) return;
+      
       var li = document.createElement('li'); li.className = 'nav-item'; li.role = 'presentation';
-      li.innerHTML = '<a class="nav-link" href="#lb-generator-pane" aria-controls="lb-generator-pane" role="tab" data-bs-toggle="tab">Live button</a>';
+      li.innerHTML = '<a class="nav-link" href="#lb-generator-pane" aria-controls="lb-generator-pane" role="tab" data-bs-toggle="tab">' + t('tabTitle') + '</a>';
       nav.appendChild(li);
+      
       var pane = document.createElement('div'); pane.className = 'tab-pane'; pane.id = 'lb-generator-pane'; pane.setAttribute('data-lb-generator', '1');
-      pane.innerHTML = '<div class="p-3"><h4>Live button</h4><div class="row g-2">' +
-        '<div class="col-md-4"><label class="form-label">Department</label><select class="form-select" data-k="dep"><option value="0">All departments</option></select></div>' +
-        '<div class="col-md-4"><label class="form-label">Chat theme</label><select class="form-select" data-k="theme"><option value="0">Default</option></select></div>' +
-        '<div class="col-md-4"><label class="form-label">Site access language</label><input class="form-control" data-k="lang" value="ita"></div>' +
-        '<div class="col-md-6"><label class="form-label">LHC base URL</label><input class="form-control" data-k="base"></div>' +
-        '<div class="col-md-3"><label class="form-label">Click action</label><select class="form-select" data-k="mode"><option value="popup">Popup</option><option value="link">Open link</option></select></div>' +
-        '<div class="col-md-3"><label class="form-label">Color</label><select class="form-select" data-k="color"><option value="auto">Follow system</option><option value="light">Light</option><option value="dark">Dark</option></select></div>' +
-        '<div class="col-md-6"><label class="form-label">Online text</label><input class="form-control" data-k="online" value="Live chat online" maxlength="30"></div>' +
-        '<div class="col-md-6"><label class="form-label">Offline text</label><input class="form-control" data-k="offline" value="Live chat offline" maxlength="30"></div>' +
-        '</div><h5 class="mt-3">Website embed</h5><div data-preview class="mb-2"></div><textarea class="form-control" data-web rows="5" readonly></textarea>' +
-        '<h5 class="mt-3">Email signature (HTML)</h5><div class="row"><div class="col-md-6"><label class="form-label" for="lb-mail-align">Alignment</label><select class="form-select mb-2" id="lb-mail-align" data-mail-align><option value="left">Sinistra</option><option value="center">Centro</option><option value="right">Destra</option></select></div><div class="col-md-6"><label class="form-label" for="lb-mail-color">Email button appearance</label><select class="form-select mb-2" id="lb-mail-color" data-mail-color><option value="auto">Automatic dark mode</option><option value="light">Always light</option><option value="dark">Always dark</option></select></div></div><div data-mailpreview class="mb-2"></div><textarea class="form-control" data-mail rows="5" readonly></textarea><div class="mt-2"><button type="button" class="btn btn-secondary btn-sm" data-copy-mail>Copy email code</button></div></div>';
-      pane.querySelector('[data-web]').insertAdjacentHTML('afterend', '<div class="mt-2"><button type="button" class="btn btn-secondary btn-sm" data-copy-web>Copy website code</button></div>');
+      pane.innerHTML = '<div class="p-3"><h4>' + t('heading') + '</h4><div class="row g-2">' +
+        '<div class="col-md-4"><label class="form-label">' + t('department') + '</label><select class="form-select" data-k="dep"><option value="0">' + t('allDepartments') + '</option></select></div>' +
+        '<div class="col-md-4"><label class="form-label">' + t('chatTheme') + '</label><select class="form-select" data-k="theme"><option value="0">' + t('defaultTheme') + '</option></select></div>' +
+        '<div class="col-md-4"><label class="form-label">' + t('siteLang') + '</label><input class="form-control" data-k="lang" value="ita"></div>' +
+        '<div class="col-md-6"><label class="form-label">' + t('baseUrl') + '</label><input class="form-control" data-k="base"></div>' +
+        '<div class="col-md-3"><label class="form-label">' + t('clickAction') + '</label><select class="form-select" data-k="mode"><option value="popup">' + t('popup') + '</option><option value="link">' + t('openLink') + '</option></select></div>' +
+        '<div class="col-md-3"><label class="form-label">' + t('color') + '</label><select class="form-select" data-k="color"><option value="auto">' + t('followSystem') + '</option><option value="light">' + t('light') + '</option><option value="dark">' + t('dark') + '</option></select></div>' +
+        '<div class="col-md-6"><label class="form-label">' + t('onlineText') + '</label><input class="form-control" data-k="online" value="Live chat online" maxlength="30"></div>' +
+        '<div class="col-md-6"><label class="form-label">' + t('offlineText') + '</label><input class="form-control" data-k="offline" value="Live chat offline" maxlength="30"></div>' +
+        '</div><h5 class="mt-3">' + t('websiteCode') + '</h5><div data-preview class="mb-2 p-3 border rounded bg-light" style="overflow:auto;min-height:60px;display:flex;align-items:center;justify-content:center;"></div><textarea class="form-control" data-web rows="5" readonly></textarea><div class="mt-2"><button type="button" class="btn btn-secondary btn-sm" data-copy-web>' + t('copyWebsite') + '</button></div>' +
+        '<h5 class="mt-3">' + t('emailSignature') + '</h5><div class="row"><div class="col-md-6"><label class="form-label" for="lb-mail-align">' + t('alignment') + '</label><select class="form-select mb-2" id="lb-mail-align" data-mail-align><option value="left">' + t('left') + '</option><option value="center">' + t('center') + '</option><option value="right">' + t('right') + '</option></select></div><div class="col-md-6"><label class="form-label" for="lb-mail-color">' + t('emailAppearance') + '</label><select class="form-select mb-2" id="lb-mail-color" data-mail-color><option value="auto">' + t('autoDark') + '</option><option value="light">' + t('alwaysLight') + '</option><option value="dark">' + t('alwaysDark') + '</option></select></div></div><div data-mailpreview class="mb-2 p-3 border rounded bg-light" style="overflow:auto;min-height:60px;display:flex;align-items:center;justify-content:center;"></div><textarea class="form-control" data-mail rows="5" readonly></textarea><div class="mt-2"><button type="button" class="btn btn-secondary btn-sm" data-copy-mail>' + t('copyEmail') + '</button></div></div>';
+      
       panes.appendChild(pane);
+      
       li.firstElementChild.addEventListener('click', function () {
         document.querySelectorAll('.tab-pane').forEach(function (item) { item.classList.remove('active', 'show'); });
         pane.classList.add('active', 'show');
@@ -39,10 +126,11 @@
         li.firstElementChild.classList.add('active');
         hideLegacyWidgetEmbed();
       });
+      
       function hideLegacyWidgetEmbed() {
         var candidates = Array.prototype.slice.call(document.querySelectorAll('body *'));
-        var heading = candidates.find(function (item) { return item.children.length === 0 && item.textContent.trim().indexOf('Copia il codice dall’area testo') === 0; });
-        if (!heading) heading = candidates.find(function (item) { return item.children.length === 0 && item.textContent.trim().indexOf("Copia il codice dall'area testo") === 0; });
+        var heading = candidates.find(function (item) { return item.children.length === 0 && item.textContent.trim().indexOf("Copia il codice dall'area testo") === 0; });
+        if (!heading) heading = candidates.find(function (item) { return item.children.length === 0 && item.textContent.trim().indexOf('Copia il codice dall\'area testo') === 0; });
         var block = heading;
         for (var depth = 0; heading && depth < 8 && block.parentElement; depth++) {
           block = block.parentElement;
@@ -50,20 +138,24 @@
           if (block.querySelector('textarea') && block.textContent.indexOf('Static URL') >= 0) { block.style.display = 'none'; return; }
         }
       }
+      
       var fields = pane.querySelectorAll('[data-k]');
       var currentOnline = null;
       var baseField = pane.querySelector('[data-k="base"]'); baseField.value = location.origin + (location.pathname.split('/site_admin/')[0] || '').replace(/\/index\.php\/?$/i, '') + '/';
+      
       fetch(baseField.value + 'index.php/livebutton/departments').then(function (r) { return r.ok ? r.json() : []; }).then(function (items) { items.forEach(function (x) { var o = document.createElement('option'); o.value=x.id; o.textContent=x.name; pane.querySelector('[data-k="dep"]').appendChild(o); }); }).catch(function () {});
       fetch(baseField.value + 'index.php/livebutton/themes').then(function (r) { return r.ok ? r.json() : []; }).then(function (items) { items.forEach(function (x) { var o = document.createElement('option'); o.value=x.id; o.textContent=x.name; pane.querySelector('[data-k="theme"]').appendChild(o); }); }).catch(function () {});
+      
       function update() {
         var v = {}; fields.forEach(function (f) { v[f.dataset.k] = f.value.trim(); });
         v.base = v.base.replace(/\/index\.php\/?$/i, '').replace(/\/?$/, '/');
-        var attr = Object.keys(v).map(function (k) { return ' data-' + k + '="' + v[k].replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;') + '"'; }).join('');
+        var attr = Object.keys(v).map(function (k) { return ' data-' + k + '="' + v[k].replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;') + '"'; }).join('');
         var markup = '<div class="lhc-livebutton"' + attr + '></div>';
         var scriptUrl = v.base + 'extension/livebutton/design/livebuttontheme/js/livebutton.js';
         pane.querySelector('[data-web]').value = markup + '\n<script src="' + scriptUrl + '" defer><\/script>';
         pane.querySelector('[data-preview]').innerHTML = markup;
         if (window.lhcLiveButtonInit) window.lhcLiveButtonInit();
+        
         var route = v.base + 'index.php/' + (v.lang ? v.lang + '/' : '') + 'chat/start' + (+v.dep ? '/(department)/' + v.dep : '') + (+v.theme ? '/(theme)/' + v.theme : '');
         var imageBase = v.base + 'index.php/livebutton/image/' + v.dep + '?online=' + encodeURIComponent(v.online) + '&offline=' + encodeURIComponent(v.offline);
         var altText = currentOnline === null ? 'Live chat status: online or offline' : (currentOnline ? v.online : v.offline);
@@ -71,33 +163,46 @@
         var alignment = pane.querySelector('[data-mail-align]').value;
         var mailColor = pane.querySelector('[data-mail-color]').value;
         var tableStyle = alignment === 'center' ? 'margin-left:auto;margin-right:auto;' : (alignment === 'right' ? 'margin-left:auto;margin-right:0;' : 'margin-left:0;margin-right:auto;');
+        
         function emailImage(theme, className, display) { var src = (imageBase + '&theme=' + theme).replace(/&/g, '&amp;'); return '<img' + (className ? ' class="' + className + '"' : '') + ' src="' + src + '" width="196" height="49" alt="' + alt + '" style="display:' + display + ';width:196px;height:49px;border:0;outline:none;text-decoration:none">'; }
         var images = mailColor === 'dark' ? emailImage('dark', '', 'block') : (mailColor === 'light' ? emailImage('light', '', 'block') : emailImage('dark', 'lhc-email-button-dark', 'block') + emailImage('light', 'lhc-email-button-light', 'none'));
         var darkModeStyle = mailColor === 'auto' ? '<style type="text/css">:root{color-scheme:light dark;supported-color-schemes:light dark}.lhc-email-button-dark{display:block}.lhc-email-button-light{display:none}@media (prefers-color-scheme:light){.lhc-email-button-dark{display:none!important}.lhc-email-button-light{display:block!important}}@media screen and (prefers-color-scheme:light){.lhc-email-button-dark{display:none!important}.lhc-email-button-light{display:block!important}}@media (prefers-color-scheme:dark){.lhc-email-button-light{display:none!important}.lhc-email-button-dark{display:block!important}}[data-ogsc] .lhc-email-button-light{display:none!important}[data-ogsc] .lhc-email-button-dark{display:block!important}</style>' : '';
-        var mail = darkModeStyle + '<table role="presentation" align="' + alignment + '" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;color-scheme:light dark;supported-color-schemes:light dark;' + tableStyle + '"><tr><td style="padding:0"><a href="' + route + '" style="text-decoration:none;border:0">' + images + '</a></td></tr></table>';
-        pane.querySelector('[data-mail]').value = mail; pane.querySelector('[data-mailpreview]').innerHTML = mail;
+        var mail = darkModeStyle + '<table role="presentation" align="' + alignment + '" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;color-scheme:light dark;supported-color-schemes:light dark;' + tableStyle + '"><tr><td style="padding:0"><a href="' + route + '" target="_blank" style="text-decoration:none;border:0">' + images + '</a></td></tr></table>';
+        
+        pane.querySelector('[data-mail]').value = mail;
+        pane.querySelector('[data-mailpreview]').innerHTML = mail;
       }
+      
       fields.forEach(function (f) { f.addEventListener('input', update); f.addEventListener('change', update); });
       pane.querySelector('[data-mail-align]').addEventListener('change', update);
       pane.querySelector('[data-mail-color]').addEventListener('change', update);
+      
       function copyCode(selector, button) {
-        var area = pane.querySelector(selector), original = button.textContent;
-        function copied() { button.textContent = 'Copied'; setTimeout(function () { button.textContent = original; }, 1500); }
+        var area = pane.querySelector(selector);
+        var original = button.getAttribute('data-original-text') || button.textContent;
+        if (!button.getAttribute('data-original-text')) button.setAttribute('data-original-text', original);
+        var copiedText = t('copied');
+        function copied() { button.textContent = copiedText; setTimeout(function () { button.textContent = original; }, 1500); }
         if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(area.value).then(copied).catch(function () { area.focus(); area.select(); document.execCommand('copy'); copied(); });
         else { area.focus(); area.select(); document.execCommand('copy'); copied(); }
       }
+      
       pane.querySelector('[data-copy-web]').addEventListener('click', function () { copyCode('[data-web]', this); });
       pane.querySelector('[data-copy-mail]').addEventListener('click', function () { copyCode('[data-mail]', this); });
+      
       update();
+      
       function refreshEmailAlt() {
         var dep = pane.querySelector('[data-k="dep"]').value;
         fetch(baseField.value.replace(/\/index\.php\/?$/i, '').replace(/\/?$/, '/') + 'index.php/livebutton/status/' + dep, {cache:'no-store'}).then(function (r) { if (!r.ok) throw new Error('Status request failed'); return r.json(); }).then(function (j) { currentOnline = !!j.isonline; update(); }).catch(function () { currentOnline = null; update(); });
       }
+      
       pane.querySelector('[data-k="dep"]').addEventListener('change', refreshEmailAlt);
       refreshEmailAlt();
-      var script = document.createElement('script'); script.src = scriptUrlFor(baseField.value); script.onload = function () { if (window.lhcLiveButtonInit) window.lhcLiveButtonInit(); }; document.head.appendChild(script);
-      function scriptUrlFor(base) { return base.replace(/\/index\.php\/?$/i, '').replace(/\/?$/, '/') + 'extension/livebutton/design/livebuttontheme/js/livebutton.js'; }
+      
+      var script = document.createElement('script'); script.src = baseField.value.replace(/\/index\.php\/?$/i, '').replace(/\/?$/, '/') + 'extension/livebutton/design/livebuttontheme/js/livebutton.js'; script.onload = function () { if (window.lhcLiveButtonInit) window.lhcLiveButtonInit(); }; document.head.appendChild(script);
     }
   }
+  
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
