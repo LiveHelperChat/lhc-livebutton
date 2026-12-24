@@ -16,6 +16,7 @@
       openLink: 'Apri link',
       color: 'Colore',
       followSystem: 'Segui sistema',
+      neutral: 'Neutro (chiaro e scuro)',
       light: 'Chiaro',
       dark: 'Scuro',
       onlineText: 'Testo online',
@@ -28,7 +29,7 @@
       center: 'Centro',
       right: 'Destra',
       emailAppearance: 'Aspetto pulsante email',
-      autoDark: 'Dark mode automatico',
+      autoDark: 'Neutro (chiaro e scuro)',
       alwaysLight: 'Sempre chiaro',
       alwaysDark: 'Sempre scuro',
       copyEmail: 'Copia codice email',
@@ -48,6 +49,7 @@
       openLink: 'Open link',
       color: 'Color',
       followSystem: 'Follow system',
+      neutral: 'Neutral (light and dark)',
       light: 'Light',
       dark: 'Dark',
       onlineText: 'Online text',
@@ -60,7 +62,7 @@
       center: 'Center',
       right: 'Right',
       emailAppearance: 'Email button appearance',
-      autoDark: 'Automatic dark mode',
+      autoDark: 'Neutral (light and dark)',
       alwaysLight: 'Always light',
       alwaysDark: 'Always dark',
       copyEmail: 'Copy email code',
@@ -111,11 +113,11 @@
         '<div class="col-md-4"><label class="form-label">' + t('siteLang') + '</label><input class="form-control" data-k="lang" value="ita"></div>' +
         '<div class="col-md-6"><label class="form-label">' + t('baseUrl') + '</label><input class="form-control" data-k="base"></div>' +
         '<div class="col-md-3"><label class="form-label">' + t('clickAction') + '</label><select class="form-select" data-k="mode"><option value="popup">' + t('popup') + '</option><option value="link">' + t('openLink') + '</option></select></div>' +
-        '<div class="col-md-3"><label class="form-label">' + t('color') + '</label><select class="form-select" data-k="color"><option value="auto">' + t('followSystem') + '</option><option value="light">' + t('light') + '</option><option value="dark">' + t('dark') + '</option></select></div>' +
+        '<div class="col-md-3"><label class="form-label">' + t('color') + '</label><select class="form-select" data-k="color"><option value="neutral">' + t('neutral') + '</option><option value="auto">' + t('followSystem') + '</option><option value="light">' + t('light') + '</option><option value="dark">' + t('dark') + '</option></select></div>' +
         '<div class="col-md-6"><label class="form-label">' + t('onlineText') + '</label><input class="form-control" data-k="online" value="Live chat online" maxlength="30"></div>' +
         '<div class="col-md-6"><label class="form-label">' + t('offlineText') + '</label><input class="form-control" data-k="offline" value="Live chat offline" maxlength="30"></div>' +
         '</div><h5 class="mt-3">' + t('websiteCode') + '</h5><div class="row"><div class="col-md-6"><label class="form-label" for="lb-web-align">' + t('alignment') + '</label><select class="form-select mb-2" id="lb-web-align" data-web-align><option value="left">' + t('left') + '</option><option value="center">' + t('center') + '</option><option value="right">' + t('right') + '</option></select></div></div><div data-preview class="mb-2 p-3 border rounded bg-light" style="overflow:auto;min-height:60px"></div><textarea class="form-control" data-web rows="5" readonly></textarea><div class="mt-2"><button type="button" class="btn btn-secondary btn-sm" data-copy-web>' + t('copyWebsite') + '</button></div>' +
-        '<h5 class="mt-3">' + t('emailSignature') + '</h5><div class="row"><div class="col-md-6"><label class="form-label" for="lb-mail-align">' + t('alignment') + '</label><select class="form-select mb-2" id="lb-mail-align" data-mail-align><option value="left">' + t('left') + '</option><option value="center">' + t('center') + '</option><option value="right">' + t('right') + '</option></select></div><div class="col-md-6"><label class="form-label" for="lb-mail-color">' + t('emailAppearance') + '</label><select class="form-select mb-2" id="lb-mail-color" data-mail-color><option value="auto">' + t('autoDark') + '</option><option value="light">' + t('alwaysLight') + '</option><option value="dark">' + t('alwaysDark') + '</option></select></div></div><div data-mailpreview class="mb-2 p-3 border rounded bg-light" style="overflow:auto;min-height:60px"></div><textarea class="form-control" data-mail rows="5" readonly></textarea><div class="mt-2"><button type="button" class="btn btn-secondary btn-sm" data-copy-mail>' + t('copyEmail') + '</button></div></div>';
+        '<h5 class="mt-3">' + t('emailSignature') + '</h5><div class="row"><div class="col-md-6"><label class="form-label" for="lb-mail-align">' + t('alignment') + '</label><select class="form-select mb-2" id="lb-mail-align" data-mail-align><option value="left">' + t('left') + '</option><option value="center">' + t('center') + '</option><option value="right">' + t('right') + '</option></select></div><div class="col-md-6"><label class="form-label" for="lb-mail-color">' + t('emailAppearance') + '</label><select class="form-select mb-2" id="lb-mail-color" data-mail-color><option value="neutral">' + t('autoDark') + '</option><option value="light">' + t('alwaysLight') + '</option><option value="dark">' + t('alwaysDark') + '</option></select></div></div><div data-mailpreview class="mb-2 p-3 border rounded bg-light" style="overflow:auto;min-height:60px"></div><textarea class="form-control" data-mail rows="5" readonly></textarea><div class="mt-2"><button type="button" class="btn btn-secondary btn-sm" data-copy-mail>' + t('copyEmail') + '</button></div></div>';
       
       panes.appendChild(pane);
       
@@ -166,10 +168,9 @@
         var mailColor = pane.querySelector('[data-mail-color]').value;
         var tableStyle = alignment === 'center' ? 'margin-left:auto;margin-right:auto;' : (alignment === 'right' ? 'margin-left:auto;margin-right:0;' : 'margin-left:0;margin-right:auto;');
         
-        function emailImage(theme, className, display) { var src = (imageBase + '&theme=' + theme).replace(/&/g, '&amp;'); return '<img' + (className ? ' class="' + className + '"' : '') + ' src="' + src + '" width="196" height="49" alt="' + alt + '" style="display:' + display + ';width:196px;height:49px;border:0;outline:none;text-decoration:none">'; }
-        var images = mailColor === 'dark' ? emailImage('dark', '', 'block') : (mailColor === 'light' ? emailImage('light', '', 'block') : emailImage('dark', 'lhc-email-button-dark', 'block') + emailImage('light', 'lhc-email-button-light', 'none'));
-        var darkModeStyle = mailColor === 'auto' ? '<style type="text/css">:root{color-scheme:light dark;supported-color-schemes:light dark}.lhc-email-button-dark{display:block}.lhc-email-button-light{display:none}@media (prefers-color-scheme:light){.lhc-email-button-dark{display:none!important}.lhc-email-button-light{display:block!important}}@media screen and (prefers-color-scheme:light){.lhc-email-button-dark{display:none!important}.lhc-email-button-light{display:block!important}}@media (prefers-color-scheme:dark){.lhc-email-button-light{display:none!important}.lhc-email-button-dark{display:block!important}}[data-ogsc] .lhc-email-button-light{display:none!important}[data-ogsc] .lhc-email-button-dark{display:block!important}</style>' : '';
-        var mail = darkModeStyle + '<table role="presentation" align="' + alignment + '" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;color-scheme:light dark;supported-color-schemes:light dark;' + tableStyle + '"><tr><td style="padding:0"><a href="' + route + '" target="_blank" style="text-decoration:none;border:0">' + images + '</a></td></tr></table>';
+        function emailImage(theme, className, display) { var src = (imageBase + '&theme=' + theme + '&palette=' + theme).replace(/&/g, '&amp;'); return '<img' + (className ? ' class="' + className + '"' : '') + ' src="' + src + '" width="196" height="49" alt="' + alt + '" style="display:' + display + ';width:196px;height:49px;border:0;outline:none;text-decoration:none">'; }
+        var images = emailImage(mailColor === 'light' || mailColor === 'dark' ? mailColor : 'neutral', '', 'block');
+        var mail = '<table role="presentation" align="' + alignment + '" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;' + tableStyle + '"><tr><td style="padding:0"><a href="' + route + '" target="_blank" style="text-decoration:none;border:0">' + images + '</a></td></tr></table>';
         
         pane.querySelector('[data-mail]').value = mail;
         pane.querySelector('[data-mailpreview]').innerHTML = mail;
