@@ -17,9 +17,13 @@ imagealphablending($img, false);
 imagesavealpha($img, true);
 imagefill($img, 0, 0, imagecolorallocatealpha($img, 0, 0, 0, 127));
 
-$dark = isset($_GET['theme']) && $_GET['theme'] === 'dark';
-$border = $isOnline ? imagecolorallocate($img, 35, 131, 66) : imagecolorallocate($img, $dark ? 89 : 184, $dark ? 97 : 189, $dark ? 104 : 194);
-$fill = $dark ? imagecolorallocate($img, 35, 38, 43) : imagecolorallocate($img, 255, 255, 255);
+// Older signatures pass theme=light/dark for both automatic and fixed modes.
+// Use the neutral palette for those URLs. New fixed selections pass palette explicitly.
+$theme = isset($_GET['palette']) && is_string($_GET['palette']) ? $_GET['palette'] : 'neutral';
+$dark = $theme === 'dark';
+$neutral = $theme !== 'dark' && $theme !== 'light';
+$border = $isOnline ? imagecolorallocate($img, 54, 153, 85) : ($neutral ? imagecolorallocate($img, 119, 137, 153) : imagecolorallocate($img, $dark ? 89 : 184, $dark ? 97 : 189, $dark ? 104 : 194));
+$fill = $neutral ? imagecolorallocate($img, 65, 84, 102) : ($dark ? imagecolorallocate($img, 35, 38, 43) : imagecolorallocate($img, 255, 255, 255));
 
 // The pill is drawn 4x larger and scaled down to get smooth edges.
 $big = imagecreatetruecolor(1920, 480);
@@ -59,7 +63,7 @@ do {
     $box = imagettfbbox($size, 0, $font, $text);
     $textWidth = $box[2] - $box[0];
 } while ($textWidth > $maxWidth && --$size > 18);
-$textColor = $dark ? imagecolorallocate($img, 168, 168, 168) : imagecolorallocate($img, 85, 88, 91);
+$textColor = $neutral ? imagecolorallocate($img, 245, 248, 251) : ($dark ? imagecolorallocate($img, 168, 168, 168) : imagecolorallocate($img, 85, 88, 91));
 imagettftext($img, $size, 0, 104, 70, $textColor, $font, $text);
 
 $dot = $isOnline ? imagecolorallocate($img, 40, 167, 69) : imagecolorallocate($img, 108, 117, 125);
